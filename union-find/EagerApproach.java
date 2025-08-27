@@ -1,3 +1,12 @@
+// this is a Quick-find java implementation
+//
+// The time complexities are
+// find if connected: O(1)
+// initialization: o(n)
+// union: o(n)
+//
+// Union is quite problematic, multiple sequences of union may result in
+// quadratic time
 public class EagerApproach {
     private int[] unionStructure;
 
@@ -8,7 +17,7 @@ public class EagerApproach {
         }
     }
 
-    public boolean queryFind(int value1, int value2){
+    public boolean connected(int value1, int value2){
         return unionStructure[value1] == unionStructure[value2];
     }
 
@@ -30,6 +39,6 @@ public class EagerApproach {
 
         int value1 = 9;
         int value2 = 1;
-        System.out.println(eager.queryFind(value1, value2));
+        System.out.println(eager.connected(value1, value2));
     }
  }
