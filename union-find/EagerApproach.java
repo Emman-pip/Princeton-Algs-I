@@ -1,44 +1,35 @@
 public class EagerApproach {
     private int[] unionStructure;
-    public EagerApproach(int[] arr) {
-        this.unionStructure = arr;
+
+    public EagerApproach(int N) {
+        this.unionStructure = new int[N];
+        for (int i = 0; i < N; i++){
+            this.unionStructure[i] = i;
+        }
     }
 
-    public boolean queryFind(int[] arr, int value1, int value2){
-        if (arr[value1] == arr[value2]) {
-            return true;
-        }
-        return false;
+    public boolean queryFind(int value1, int value2){
+        return unionStructure[value1] == unionStructure[value2];
     }
 
     public void union(int value1, int value2){
         int initialGroup = this.unionStructure[value1];
+        int toUnionWith = this.unionStructure[value2];
         for (int i = 0; i < this.unionStructure.length; i++) {
             if (this.unionStructure[i] == initialGroup) {
-                this.unionStructure[i] = this.unionStructure[value2];
+                this.unionStructure[i] = toUnionWith;
             }
         }
     }
 
     public static void main(String[] args) {
-        int[] arr = {0,1,2,3,4,5,6,7,8,9};
-        EagerApproach eager =  new EagerApproach(arr);
+        EagerApproach eager =  new EagerApproach(10);
 
-        eager.union(5, 6);
-        eager.union(9, 4);
-        eager.union(3, 8);
-        eager.union(3, 4);
-        eager.union(1,2);
         eager.union(5,0);
+        eager.union(0,1);
 
-        int value1 = 5;
-        int value2 = 0;
-        System.out.println(arr[value1]);
-        System.out.println(arr[value2]);
-        System.out.println(eager.queryFind(arr, value1, value2));
-        for (int i = 0; i < arr.length; i++) {
-            System.out.print(arr[i]);
-            System.out.print(' ');
-        }
+        int value1 = 9;
+        int value2 = 1;
+        System.out.println(eager.queryFind(value1, value2));
     }
  }
