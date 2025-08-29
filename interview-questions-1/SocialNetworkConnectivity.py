@@ -8,6 +8,7 @@ class UnionFind:
   __N = 0
   __sizes = []
   __log = []
+  __max = 1
 
   def __init__(self, N, log):
     self.__arr = [x for x in range(N)]
@@ -29,12 +30,14 @@ class UnionFind:
     elif (self.__sizes[r1] > self.__sizes[r2]):
       self.__arr[r2] = r1
       self.__sizes[r1] += self.__sizes[r2]
+      self.__max = self.__sizes[r1] if self.__sizes[r1] > self.__max else self.__max
     else:
       self.__arr[r1] = r2
       self.__sizes[r2] += self.__sizes[r1]
+      self.__max = self.__sizes[r1] if self.__sizes[r1] > self.__max else self.__max
 
   def isAllConnected(self):
-    return max(self.__sizes) >= self.__N
+    return self.__max >= self.__N
 
   def getAllConnectedTimestamp(self):
     for i in self.__log:
